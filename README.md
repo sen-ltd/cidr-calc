@@ -93,3 +93,11 @@ npm test
 ## ライセンス
 
 MIT — see [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/cidr-calc/
+- 📝 記事: https://qiita.com/sen-ltd/items/6bd807046f11940dcb67
+- 📝 dev.to: https://dev.to/sendotltd/a-browser-ipv4-cidr-calculator-three-javascript-gotchas-uint32-coercion-0-shift-trap-rfc-3021-5h1m
+<!-- /sen-publish:links -->
