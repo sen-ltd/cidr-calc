@@ -1,0 +1,12 @@
+{
+  "name": "cidr-calc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only IPv4 CIDR calculator. Parse a CIDR, compute network / broadcast / range / host count / mask / wildcard / subdivisions.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8097"
+  },
+  "license": "MIT"
+}

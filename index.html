@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cidr-calc — IPv4 CIDR 計算機</title>
+    <meta name="description" content="IPv4 CIDR を貼ると network / broadcast / first/last usable / host 数 / mask / wildcard / 分割 を即計算するブラウザツール。/31 の point-to-point や /32 のホスト指定も正しく扱う、約 350 行。" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>cidr-calc</h1>
+        <p class="lede">
+          IPv4 <strong>CIDR</strong> を入力すると、その範囲の
+          <strong>network / broadcast / first/last usable / host 数 / mask / wildcard</strong> を即計算。
+          <strong>分割 (subdivide)</strong> で小さい prefix への分け方も。
+          <code>/31</code> の point-to-point (RFC 3021) や <code>/32</code> のホスト指定も正しく扱う。
+        </p>
+      </header>
+
+      <section class="input-section">
+        <div class="row">
+          <label class="field">
+            <span class="label">CIDR</span>
+            <input
+              id="cidr"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              value="10.0.0.0/16"
+            />
+          </label>
+          <button id="examples-btn" type="button" class="examples-btn">▼ サンプル</button>
+        </div>
+        <div id="error" class="error" hidden></div>
+        <div id="samples" class="samples" hidden>
+          <button class="sample" data-cidr="10.0.0.0/8">10.0.0.0/8</button>
+          <button class="sample" data-cidr="172.16.0.0/12">172.16.0.0/12</button>
+          <button class="sample" data-cidr="192.168.0.0/16">192.168.0.0/16</button>
+          <button class="sample" data-cidr="10.0.0.0/24">10.0.0.0/24</button>
+          <button class="sample" data-cidr="192.168.1.0/26">192.168.1.0/26</button>
+          <button class="sample" data-cidr="10.0.0.0/30">10.0.0.0/30</button>
+          <button class="sample" data-cidr="10.0.0.0/31">10.0.0.0/31</button>
+          <button class="sample" data-cidr="10.0.0.5/32">10.0.0.5/32</button>
+          <button class="sample" data-cidr="0.0.0.0/0">0.0.0.0/0</button>
+        </div>
+      </section>
+
+      <section class="info-section" id="info-section">
+        <table class="info">
+          <tbody id="info-body"></tbody>
+        </table>
+      </section>
+
+      <section class="subdivide-section" id="subdivide-section">
+        <div class="row">
+          <label class="field">
+            <span class="label">分割先 prefix</span>
+            <input id="new-prefix" type="number" value="24" min="1" max="32" />
+          </label>
+          <button id="subdivide-btn" type="button">分割する</button>
+        </div>
+        <div id="subdivide-meta" class="subdivide-meta"></div>
+        <div id="subdivide-list" class="subdivide-list"></div>
+      </section>
+
+      <footer>
+        <p>
+          純粋ロジック (<code>parseCidr</code> / <code>ipToInt</code> /
+          <code>maskFor</code> / <code>cidrInfo</code> /
+          <code>subdivide</code>) は
+          <a href="https://github.com/sen-ltd/cidr-calc/blob/main/cidr.js">cidr.js</a>
+          に分離して 22 ケースの <code>node --test</code> でカバー。
+          全演算 uint32 で <code>&gt;&gt;&gt; 0</code> 強制。
+        </p>
+        <p>
+          <a href="https://github.com/sen-ltd/cidr-calc">source</a> ·
+          built by <a href="https://sen.ltd">SEN LLC</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
